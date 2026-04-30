@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <title>ESG碳排放计算器</title>
+</head>
+<body style="font-family:Arial;padding:20px">
+
+<h1>回笼觉觉主 ESG 碳排放计算器</h1>
+
+<table border="1" cellpadding="10">
+<tr>
+<th>排放源</th>
+<th>活动数据</th>
+<th>排放因子</th>
+<th>排放量(tCO2e)</th>
+</tr>
+
+<tr>
+<td>天然气</td>
+<td><input id="gas" type="number"></td>
+<td>2.1622</td>
+<td id="gasResult">0</td>
+</tr>
+
+<tr>
+<td>电力</td>
+<td><input id="power" type="number"></td>
+<td>0.5703</td>
+<td id="powerResult">0</td>
+</tr>
+
+</table>
+
+<br>
+
+<button onclick="calc()">计算</button>
+
+<h2 id="total">总排放：0 tCO2e</h2>
+
+<script>
+function calc(){
+  let gas = document.getElementById("gas").value * 2.1622 / 1000;
+  let power = document.getElementById("power").value * 0.5703 / 1000;
+
+  document.getElementById("gasResult").innerText = gas.toFixed(3);
+  document.getElementById("powerResult").innerText = power.toFixed(3);
+
+  document.getElementById("total").innerText =
+    "总排放：" + (gas + power).toFixed(3) + " tCO2e";
+}
+</script>
+
+</body>
+</html>
